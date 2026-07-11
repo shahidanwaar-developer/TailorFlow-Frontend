@@ -18,6 +18,8 @@ import {
 
 import { CustomLoader } from "../../components/CustomLoader";
 import ConfirmationModal from "../../components/ConfirmationModal";
+import CustomModal from "../../components/CustomModal";
+import UpdateOrderStatus from "./UpdateStatus";
 
 const avatarColors = [
   "bg-primary-100 text-primary-700",
@@ -126,6 +128,8 @@ export default function OrdersPage() {
     useState<"all" | PaymentStatus>("all");
 
   const [showDeleteModal, setShowDeleteModal] =
+    useState(false);
+  const [statusModal, setStatusModal] =
     useState(false);
 
   const [isBtnLoading, setIsBtnLoading] =
@@ -253,7 +257,7 @@ export default function OrdersPage() {
     } else {
       enqueueSnackbar(
         response?.message ||
-          "Cannot get the list of orders",
+        "Cannot get the list of orders",
         {
           variant: "error",
         }
@@ -282,7 +286,7 @@ export default function OrdersPage() {
 
       enqueueSnackbar(
         response?.message ||
-          "Order deleted successfully",
+        "Order deleted successfully",
         {
           variant: "success",
         }
@@ -296,7 +300,7 @@ export default function OrdersPage() {
 
       enqueueSnackbar(
         response?.message ||
-          "Cannot delete order",
+        "Cannot delete order",
         {
           variant: "error",
         }
@@ -345,7 +349,7 @@ export default function OrdersPage() {
                 />
               </div>
 
-              <select
+              {/* <select
                 value={statusFilter}
                 onChange={(e) =>
                   setStatusFilter(
@@ -391,7 +395,7 @@ export default function OrdersPage() {
                     </option>
                   )
                 )}
-              </select>
+              </select> */}
 
               <button
                 type="button"
@@ -416,11 +420,10 @@ export default function OrdersPage() {
               (card, index) => (
                 <div
                   key={card.label}
-                  className={`portal-card flex items-center gap-2 p-3 sm:gap-4 sm:p-5 ${
-                    index > 1
-                      ? "hidden lg:flex"
-                      : ""
-                  }`}
+                  className={`portal-card flex items-center gap-2 p-3 sm:gap-4 sm:p-5 ${false
+                    ? "hidden lg:flex"
+                    : ""
+                    }`}
                 >
                   <div
                     className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl sm:h-12 sm:w-12 ${card.iconClass}`}
@@ -528,12 +531,11 @@ export default function OrdersPage() {
                         <td className="portal-table-td">
                           <div className="flex items-center gap-3">
                             <span
-                              className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[13px] font-bold ${
-                                avatarColors[
-                                  index %
-                                    avatarColors.length
-                                ]
-                              }`}
+                              className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[13px] font-bold ${avatarColors[
+                                index %
+                                avatarColors.length
+                              ]
+                                }`}
                             >
                               {getInitials(
                                 customer.name
@@ -639,10 +641,11 @@ export default function OrdersPage() {
                           <div className="flex justify-end gap-2">
                             <button
                               type="button"
+                              title="View order"
                               onClick={() =>
                                 navigate(
                                   "/order-detail/" +
-                                    order._id,
+                                  order._id,
                                   {
                                     state: order,
                                   }
@@ -659,10 +662,11 @@ export default function OrdersPage() {
 
                             <button
                               type="button"
+                              title="Edit ordee"
                               onClick={() =>
                                 navigate(
                                   "/edit-order/" +
-                                    order._id,
+                                  order._id,
                                   {
                                     state: order,
                                   }
@@ -677,8 +681,24 @@ export default function OrdersPage() {
                               />
                             </button>
 
+                            {(order.orderStatus !== "Delivered" || order.remainingAmount !== 0) && <button
+                              type="button"
+                              onClick={() => {
+                                setSelectedOrder(order);
+                                setStatusModal(true);
+                              }}
+                              className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-[8px] bg-slate-50 text-amber-600 transition-colors hover:bg-amber-50 dark:bg-slate-800 dark:text-amber-400 dark:hover:bg-amber-500/10"
+                              aria-label="Update order status"
+                              title="Update status"
+                            >
+                              <Icon
+                                icon="lucide:circle-check-big"
+                                className="h-4 w-4"
+                              />
+                            </button>}
                             <button
                               type="button"
+                              title="Delete order"
                               onClick={() =>
                                 openDeleteModal(order)
                               }
@@ -762,12 +782,11 @@ export default function OrdersPage() {
                     <div className="flex items-start justify-between gap-3">
                       <div className="flex min-w-0 items-center gap-3">
                         <span
-                          className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-[13px] font-bold ${
-                            avatarColors[
-                              index %
-                                avatarColors.length
-                            ]
-                          }`}
+                          className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-[13px] font-bold ${avatarColors[
+                            index %
+                            avatarColors.length
+                          ]
+                            }`}
                         >
                           {getInitials(
                             customer.name
@@ -848,10 +867,11 @@ export default function OrdersPage() {
                       <div className="flex justify-end gap-2">
                         <button
                           type="button"
+                          title="View order"
                           onClick={() =>
                             navigate(
                               "/order-detail/" +
-                                order._id,
+                              order._id,
                               {
                                 state: order,
                               }
@@ -868,10 +888,11 @@ export default function OrdersPage() {
 
                         <button
                           type="button"
+                          title="Edit order"
                           onClick={() =>
                             navigate(
                               "/edit-order/" +
-                                order._id,
+                              order._id,
                               {
                                 state: order,
                               }
@@ -885,9 +906,25 @@ export default function OrdersPage() {
                             className="h-4 w-4"
                           />
                         </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setSelectedOrder(order);
+                            setStatusModal(true);
+                          }}
+                          className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-[8px] bg-slate-50 text-amber-600 transition-colors hover:bg-amber-50 dark:bg-slate-800 dark:text-amber-400 dark:hover:bg-amber-500/10"
+                          aria-label="Update order status"
+                          title="Update status"
+                        >
+                          <Icon
+                            icon="lucide:circle-check-big"
+                            className="h-4 w-4"
+                          />
+                        </button>
 
                         <button
                           type="button"
+                          title="Delete order"
                           onClick={() =>
                             openDeleteModal(order)
                           }
@@ -916,6 +953,26 @@ export default function OrdersPage() {
         </div>
       </div>
 
+      <CustomModal
+        title="Update Order Status"
+        isOpen={statusModal}
+        classname="max-w-[600px]"
+        onClose={() => setStatusModal(false)}
+      >
+        <UpdateOrderStatus
+          selectedOrder={selectedOrder}
+          onClose={() => setStatusModal(false)}
+          onUpdated={(updatedOrder) => {
+            setOrders((prev) => {
+              return prev.map((ord) => {
+                return ord._id === updatedOrder?._id ? { ...updatedOrder } : { ...ord }
+              })
+            })
+            console.log("Updated order:", updatedOrder);
+          }}
+        />
+      </CustomModal>
+
       <ConfirmationModal
         isOpen={showDeleteModal}
         isLoading={isBtnLoading}
@@ -925,10 +982,9 @@ export default function OrdersPage() {
         }}
         onConfirm={handleConfirmDelete}
         title="Delete Order"
-        message={`Are you sure you want to delete the order of ${
-          getCustomer(selectedOrder).name ||
+        message={`Are you sure you want to delete the order of ${getCustomer(selectedOrder).name ||
           "this customer"
-        }? This action cannot be undone.`}
+          }? This action cannot be undone.`}
         confirmText="Delete Order"
         cancelText="Cancel"
         type="danger"
@@ -956,11 +1012,10 @@ function MobileInfo({
       <div className="flex items-center gap-2">
         <Icon
           icon={icon}
-          className={`h-4 w-4 shrink-0 ${
-            danger
-              ? "text-red-500"
-              : "text-slate-400"
-          }`}
+          className={`h-4 w-4 shrink-0 ${danger
+            ? "text-red-500"
+            : "text-slate-400"
+            }`}
         />
 
         <p className="text-[10px] font-bold uppercase tracking-[0.06em] text-slate-500 dark:text-slate-400">
@@ -969,11 +1024,10 @@ function MobileInfo({
       </div>
 
       <p
-        className={`mt-1 truncate text-[13px] font-bold ${
-          danger
-            ? "text-red-600 dark:text-red-400"
-            : "text-slate-900 dark:text-white"
-        }`}
+        className={`mt-1 truncate text-[13px] font-bold ${danger
+          ? "text-red-600 dark:text-red-400"
+          : "text-slate-900 dark:text-white"
+          }`}
       >
         {value}
       </p>

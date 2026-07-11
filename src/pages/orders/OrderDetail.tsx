@@ -439,20 +439,11 @@ export default function OrderDetail({
                 </div>
 
                 <div className="min-w-0">
-                  <p className="text-[10px] font-bold uppercase tracking-[0.08em] text-slate-500 dark:text-slate-400">
-                    Customer
-                  </p>
-
                   <h2 className="mt-1 truncate text-[23px] font-bold tracking-[-0.025em] text-slate-950 dark:text-white sm:text-[30px]">
                     {customer.name || "Unnamed Customer"}
                   </h2>
 
                   <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2 text-[12px] font-medium text-slate-500 dark:text-slate-400 sm:text-[13px]">
-                    <span className="inline-flex items-center gap-2">
-                      <Icon icon="lucide:hash" className="h-4 w-4 shrink-0" />
-                      Order {orderNumber}
-                    </span>
-
                     <span
                       className={`inline-flex rounded-full px-2.5 py-1 text-[11px] font-bold ${getOrderStatusClass(
                         order.orderStatus
@@ -588,9 +579,8 @@ export default function OrderDetail({
 
               <InformationCard
                 label="Total Suits"
-                value={`${suits.length} ${
-                  suits.length === 1 ? "Suit" : "Suits"
-                }`}
+                value={`${suits.length} ${suits.length === 1 ? "Suit" : "Suits"
+                  }`}
                 icon="lucide:scissors"
               />
 
@@ -657,23 +647,21 @@ export default function OrderDetail({
             </div>
 
             <div
-              className={`mt-4 flex flex-col gap-3 rounded-[12px] border px-4 py-3 sm:flex-row sm:items-center sm:justify-between ${
-                order.paymentStatus === "Paid"
-                  ? "border-emerald-200 bg-emerald-50/70 dark:border-emerald-900 dark:bg-emerald-950/20"
-                  : order.paymentStatus === "Partial"
-                    ? "border-amber-200 bg-amber-50/70 dark:border-amber-900 dark:bg-amber-950/20"
-                    : "border-rose-200 bg-rose-50/70 dark:border-rose-900 dark:bg-rose-950/20"
-              }`}
+              className={`mt-4 flex flex-col gap-3 rounded-[12px] border px-4 py-3 sm:flex-row sm:items-center sm:justify-between ${order.paymentStatus === "Paid"
+                ? "border-emerald-200 bg-emerald-50/70 dark:border-emerald-900 dark:bg-emerald-950/20"
+                : order.paymentStatus === "Partial"
+                  ? "border-amber-200 bg-amber-50/70 dark:border-amber-900 dark:bg-amber-950/20"
+                  : "border-rose-200 bg-rose-50/70 dark:border-rose-900 dark:bg-rose-950/20"
+                }`}
             >
               <div className="flex items-center gap-3">
                 <div
-                  className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${
-                    order.paymentStatus === "Paid"
-                      ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300"
-                      : order.paymentStatus === "Partial"
-                        ? "bg-amber-100 text-amber-700 dark:bg-amber-950/50 dark:text-amber-300"
-                        : "bg-rose-100 text-rose-700 dark:bg-rose-950/50 dark:text-rose-300"
-                  }`}
+                  className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${order.paymentStatus === "Paid"
+                    ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300"
+                    : order.paymentStatus === "Partial"
+                      ? "bg-amber-100 text-amber-700 dark:bg-amber-950/50 dark:text-amber-300"
+                      : "bg-rose-100 text-rose-700 dark:bg-rose-950/50 dark:text-rose-300"
+                    }`}
                 >
                   <Icon
                     icon={
@@ -909,11 +897,10 @@ function InformationCard({
   return (
     <div className="flex items-start gap-3 rounded-[12px] border border-slate-200 bg-slate-50/70 p-4 dark:border-slate-700 dark:bg-slate-950/50">
       <div
-        className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-[9px] ${
-          danger
-            ? "bg-rose-100 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300"
-            : "bg-primary-100 text-primary-700 dark:bg-primary-950/40 dark:text-primary-300"
-        }`}
+        className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-[9px] ${danger
+          ? "bg-rose-100 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300"
+          : "bg-primary-100 text-primary-700 dark:bg-primary-950/40 dark:text-primary-300"
+          }`}
       >
         <Icon icon={icon} className="h-4 w-4" />
       </div>
@@ -924,11 +911,10 @@ function InformationCard({
         </p>
 
         <p
-          className={`mt-1 break-words text-[13px] font-bold leading-5 ${
-            danger
-              ? "text-rose-700 dark:text-rose-300"
-              : "text-slate-950 dark:text-white"
-          }`}
+          className={`mt-1 break-words text-[13px] font-bold leading-5 ${danger
+            ? "text-rose-700 dark:text-rose-300"
+            : "text-slate-950 dark:text-white"
+            }`}
         >
           {value}
         </p>
@@ -1027,25 +1013,14 @@ function SuitCard({ suit, index }: SuitCardProps) {
             </h3>
           </div>
         </div>
-
-        {suit.clothColor && (
-          <div
-            title={suit.clothColor}
-            className="h-8 w-8 shrink-0 rounded-full border-4 border-white shadow-[0_0_0_1px_rgba(148,163,184,0.55)] dark:border-slate-900"
-            style={{
-              backgroundColor: suit.clothColor,
-            }}
-          />
-        )}
+        {/* <div className="flex flex-col">
+        <Icon icon="famicons:shirt-sharp" className="w-8 h-5" color={suit.clothColor} />
+     <Icon icon="ph:pants-fill" className="w-8 h-5" color={suit.clothColor} />
+     </div> */}
+      <Icon icon="ion:shirt" className="w-10 h-10" color={suit.clothColor} />
       </div>
 
       <div className="space-y-4 p-4">
-        <SuitValue
-          label="Cloth Color"
-          value={suit.clothColor || "Not provided"}
-          color={suit.clothColor}
-        />
-
         <SuitValue
           label="Cloth Details"
           value={suit.clothDetails?.trim() || "No cloth details added."}
@@ -1064,10 +1039,6 @@ interface SuitValueProps {
 function SuitValue({ label, value, color }: SuitValueProps) {
   return (
     <div>
-      <p className="text-[10px] font-bold uppercase tracking-[0.06em] text-slate-500 dark:text-slate-400">
-        {label}
-      </p>
-
       <div className="mt-1 flex items-start gap-2">
         {color && (
           <span

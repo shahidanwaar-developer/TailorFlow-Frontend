@@ -35,7 +35,7 @@ export async function invokeApi<T = any>({
   }
 
   // Add body for POST, PUT, DELETE
-  if (["POST", "PUT", "DELETE"].includes(method.toUpperCase())) {
+  if (["POST", "PUT", "DELETE", "PATCH"].includes(method.toUpperCase())) {
     fetchOptions.body = isFormData ? postData : JSON.stringify(postData);
   }
   console.log("<===REQUEST-OBJECT===>", { url, ...fetchOptions });
