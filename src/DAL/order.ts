@@ -4,9 +4,9 @@ const getAuthHeaders = () => {
   const token = localStorage.getItem("token") || "";
 
   return {
-    Authorization: token ? `Bearer ${token}` : "",
+    // Authorization: token ? `Bearer ${token}` : "",
     // Keep this temporarily if any older backend middleware still reads `token`.
-    token,
+    token: token,
   };
 };
 

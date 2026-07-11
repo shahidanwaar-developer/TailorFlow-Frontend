@@ -136,12 +136,12 @@ export default function AddEditCustomer({ }: AddEditCustomerProps) {
       navigate("/customers");
       enqueueSnackbar(response.message ||
         (id ? "Customer Updated Successfully" :
-        "Customer Added Successfully"), { variant: "success" });
+          "Customer Added Successfully"), { variant: "success" });
     } else {
       setIsLoading(false);
       enqueueSnackbar(response.message ||
         (id ? "Cannot Updated" :
-        "Cannot Saved"), { variant: "error" });
+          "Cannot Saved"), { variant: "error" });
     }
   };
 
