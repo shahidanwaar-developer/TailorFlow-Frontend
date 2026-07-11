@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { Icon } from "@iconify/react";
 import { useNavigate } from "react-router-dom";
 import { enqueueSnackbar } from "notistack";
+import { login_admin } from "../DAL/auth";
 
 interface LoginProps {
     onLogin?: () => void;
@@ -22,33 +23,36 @@ export default function Login({
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
-
+        if (!email.trim() || !password.trim()) {
+            enqueueSnackbar("Eamail and password are required", {
+                variant: "error",
+            });
+            return;
+        }
         setIsLoading(true);
-        console.log({
+
+        const response = await login_admin({
             email,
             password,
         });
-        if ((email === "tailor@gmail.com" || email === "shahidalirajpoot2@gmail.com") && (password === "123" || password === "shahidalirajpoot2@gmail.com")) {
-            // onLogin ? onLogin() : null;
-            localStorage.setItem("admin_email", email);
-            enqueueSnackbar("Login Successful", { variant: "success" });
-            navigate(`/customers`, { replace: true });
-        } else if (email === "tailor@gmail.com") {
-            enqueueSnackbar("Login Failed! please enter correct Password", { variant: "error" });
-        } else if (password === "123") {
-            enqueueSnackbar("Login Failed! please enter correct Email", { variant: "error" });
-        } else {
-            enqueueSnackbar("Login Failed! please enter correct email & Password", { variant: "error" });
-        }
-        setIsLoading(false);
-    };
+        console.log(response, "tttttttt");
+        if (response.status === 200) {
+            console.log(response, "uuuuuuuuuu");
 
-    useEffect(() => {
-        const tempToken = localStorage.getItem("admin_email");
-        if (tempToken) {
-            navigate("/customers");
+            enqueueSnackbar(response?.message || "Login successfully.", {
+                variant: "success",
+            });
+            localStorage.setItem("token", response.token);
+            localStorage.setItem("tailor", JSON.stringify(response.admin));
+            navigate(`/customers`, { replace: true });
+            setIsLoading(false);
+        } else {
+            enqueueSnackbar(response?.message || "Cannot Login right now", {
+                variant: "error",
+            });
+            setIsLoading(false);
         }
-    }, [])
+    };
 
     return (
         <main className="portal-auth-shell">
@@ -151,7 +155,7 @@ export default function Login({
                         <form onSubmit={handleSubmit} className="portal-form mt-6 sm:mt-7">
                             {/* Email */}
                             <div className="portal-field">
-                                <label className="portal-label">Email</label>
+                                <label className="portal-label">Email*</label>
 
                                 <div className="portal-input-wrap">
                                     <Icon
@@ -172,7 +176,7 @@ export default function Login({
 
                             {/* Password */}
                             <div className="portal-field">
-                                <label className="portal-label">Password</label>
+                                <label className="portal-label">Password*</label>
 
                                 <div className="portal-input-wrap">
                                     <Icon

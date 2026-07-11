@@ -1,49 +1,17 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Icon } from "@iconify/react";
-
-type Measurement = {
-  lmbai: number;
-  bazoo: number;
-  teera: number;
-  gla: number;
-  chati: number;
-  kmr: number;
-  geera: number;
-  shalwar: number;
-  pancha: number;
-  knda: number;
-  kaf: number;
-  slai: "Single" | "Double";
-  reshmi: boolean;
-  front: number;
-  side: number;
-  zip: number;
-  colr: boolean;
-  ban: boolean;
-  pleat: boolean;
-  message: string;
-  detail: string;
-};
-
-type CustomerForm = {
-  adminId: string;
-  name: string;
-  phone: string;
-  email: string;
-  address: string;
-  isNotify: boolean;
-  measurements: Measurement;
-  lastUpdated: Date;
-  isDeleted: boolean;
-};
+import type { CustomerType, MeasurementType } from "../../lib/type";
+import { create_new_customer, update_customer_by_id } from "../../DAL/customer";
+import { enqueueSnackbar } from "notistack";
+import { useLocation, useNavigate, useParams } from "react-router-dom";
 
 interface AddEditCustomerProps {
   mode?: "add" | "edit";
-  initialCustomer?: Partial<CustomerForm>;
+  initialCustomer?: Partial<CustomerType>;
   onSectionChange?: (section: string) => void;
 }
 
-const defaultMeasurements: Measurement = {
+const defaultMeasurements: MeasurementType = {
   lmbai: 0,
   bazoo: 0,
   teera: 0,
@@ -67,7 +35,7 @@ const defaultMeasurements: Measurement = {
   detail: "",
 };
 
-const numberFields: { name: keyof Measurement; label: string }[] = [
+const numberFields: { name: keyof MeasurementType; label: string }[] = [
   { name: "lmbai", label: "Lmbai" },
   { name: "bazoo", label: "Bazoo" },
   { name: "teera", label: "Teera" },
@@ -84,35 +52,39 @@ const numberFields: { name: keyof Measurement; label: string }[] = [
   { name: "zip", label: "Zip" },
 ];
 
-const booleanFields: { name: keyof Measurement; label: string }[] = [
+const booleanFields: { name: keyof MeasurementType; label: string }[] = [
   { name: "reshmi", label: "Reshmi" },
   { name: "colr", label: "Colr" },
   { name: "ban", label: "Ban" },
   { name: "pleat", label: "Pleat" },
 ];
 
-export default function AddEditCustomer({
-  mode = "add",
-  initialCustomer,
-  onSectionChange,
-}: AddEditCustomerProps) {
-  const [form, setForm] = useState<CustomerForm>({
-    adminId: initialCustomer?.adminId || localStorage.getItem("adminId") || "",
-    name: initialCustomer?.name || "",
-    phone: initialCustomer?.phone || "",
-    email: initialCustomer?.email || "",
-    address: initialCustomer?.address || "",
-    isNotify: initialCustomer?.isNotify ?? true,
-    measurements: {
-      ...defaultMeasurements,
-      ...initialCustomer?.measurements,
-    },
-    lastUpdated: initialCustomer?.lastUpdated || new Date(),
-    isDeleted: initialCustomer?.isDeleted ?? false,
-  });
+const emptyCustomerObject = {
+  name: "",
+  phone: "",
+  email: "",
+  address: "",
+  isNotify: true,
+  measurements: {
+    ...defaultMeasurements,
+  },
+  lastUpdated: new Date(),
+  isDeleted: false,
+}
+
+export default function AddEditCustomer({ }: AddEditCustomerProps) {
+  const { id } = useParams();
+  const { state } = useLocation();
+  const navigate = useNavigate();
+  console.log(state, "sssssssssssss");
+
+  const localAdmin = localStorage.getItem("tailor");
+  const admin = JSON.parse(localAdmin || "");
+  const [isLoading, setIsLoading] = useState(false);
+  const [form, setForm] = useState(emptyCustomerObject);
 
   const updateField = (
-    field: keyof Omit<CustomerForm, "measurements" | "lastUpdated">,
+    field: keyof Omit<CustomerType, "measurements" | "lastUpdated">,
     value: string | boolean
   ) => {
     setForm((prev) => ({
@@ -122,7 +94,7 @@ export default function AddEditCustomer({
   };
 
   const updateMeasurement = (
-    field: keyof Measurement,
+    field: keyof MeasurementType,
     value: string | number | boolean
   ) => {
     setForm((prev) => ({
@@ -134,11 +106,11 @@ export default function AddEditCustomer({
     }));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-
-    const customerObject: CustomerForm = {
-      adminId: form.adminId,
+    setIsLoading(true);
+    const customerObject = {
+      adminId: admin.id,
       name: form.name.trim(),
       phone: form.phone.trim(),
       email: form.email.trim().toLowerCase(),
@@ -154,20 +126,56 @@ export default function AddEditCustomer({
     };
 
     console.log("Customer Object:", customerObject);
+    const response = id ?
+      await update_customer_by_id(customerObject, id) :
+      await create_new_customer(customerObject);
+    console.log(response, "API response.......");
+    if (response.status === 201 || response.status === 200) {
+      // setCustomers(response?.customers);
+      setIsLoading(false);
+      navigate("/customers");
+      enqueueSnackbar(response.message ||
+        (id ? "Customer Updated Successfully" :
+        "Customer Added Successfully"), { variant: "success" });
+    } else {
+      setIsLoading(false);
+      enqueueSnackbar(response.message ||
+        (id ? "Cannot Updated" :
+        "Cannot Saved"), { variant: "error" });
+    }
   };
+
+  useEffect(() => {
+    if (state?._id) {
+      setForm({
+        ...state
+      })
+    }
+  }, [state])
 
   return (
     <div className="portal-container">
-      <div className="mb-2 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-        <div>
-          <h1 className="portal-page-title">
-            {mode === "edit" ? "Edit Customer" : "Add Customer"}
-          </h1>
-          <p className="portal-page-description">
-            {mode === "edit"
-              ? "Update customer details and measurements."
-              : "Create a new customer with complete measurement details."}
-          </p>
+      <div className="min-w-0 mb-2">
+        <div className="flex min-w-0 items-center gap-3">
+          <button
+            type="button"
+            onClick={() => navigate(-1)}
+            aria-label="Go back"
+            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] border border-slate-200 bg-white text-slate-600 shadow-sm transition hover:border-primary-300 hover:bg-primary-50 hover:text-primary-700 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-primary-800 dark:hover:bg-primary-950/35 dark:hover:text-primary-300"
+          >
+            <Icon icon="solar:arrow-left-linear" className="text-xl" />
+          </button>
+
+          <div className="min-w-0">
+            <h1 className="portal-page-title truncate">
+              {id ? "Edit Customer" : "Add Customer"}
+            </h1>
+            <p className="portal-page-description">
+              {id
+                ? "Update customer details and measurements."
+                : "Create a new customer with complete measurement details."}
+            </p>
+          </div>
         </div>
       </div>
 
@@ -183,20 +191,9 @@ export default function AddEditCustomer({
             </div>
           </div>
 
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
             <div className="portal-field">
-              <label className="portal-label">Admin ID</label>
-              <input
-                value={form.adminId}
-                onChange={(e) => updateField("adminId", e.target.value)}
-                className="portal-input"
-                placeholder="Admin ObjectId"
-                required
-              />
-            </div>
-
-            <div className="portal-field">
-              <label className="portal-label">Customer Name</label>
+              <label className="portal-label">Customer Name*</label>
               <input
                 value={form.name}
                 onChange={(e) => updateField("name", e.target.value)}
@@ -207,11 +204,12 @@ export default function AddEditCustomer({
             </div>
 
             <div className="portal-field">
-              <label className="portal-label">Phone</label>
+              <label className="portal-label">Phone*</label>
               <input
                 value={form.phone}
                 onChange={(e) => updateField("phone", e.target.value)}
                 className="portal-input"
+                type="tel"
                 placeholder="Enter phone number"
                 required
               />
@@ -228,7 +226,7 @@ export default function AddEditCustomer({
               />
             </div>
 
-            <div className="portal-field md:col-span-2">
+            <div className="portal-field">
               <label className="portal-label">Address</label>
               <input
                 value={form.address}
@@ -286,7 +284,7 @@ export default function AddEditCustomer({
                 onChange={(e) =>
                   updateMeasurement(
                     "slai",
-                    e.target.value as Measurement["slai"]
+                    e.target.value as MeasurementType["slai"]
                   )
                 }
                 className="portal-input"
@@ -369,7 +367,7 @@ export default function AddEditCustomer({
         <div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
           <button
             type="button"
-            onClick={() => onSectionChange?.("customers")}
+            onClick={() => navigate("/customers")}
             className="portal-btn portal-btn-secondary w-full sm:w-auto"
           >
             Cancel
@@ -377,10 +375,21 @@ export default function AddEditCustomer({
 
           <button
             type="submit"
+            disabled={isLoading}
             className="portal-btn portal-btn-primary w-full sm:w-auto"
           >
-            <Icon icon="lucide:save" className="h-5 w-5" />
-            {mode === "edit" ? "Update Customer" : "Save Customer"}
+            {isLoading ? (
+              <>
+                <span className="portal-loader" />
+                {id ? "Updating..." : "Saving..."}
+              </>
+            ) : (
+              <>
+                <Icon icon="lucide:save" className="h-5 w-5" />
+                {id ? "Update Customer" : "Save Customer"}
+              </>
+            )}
+
           </button>
         </div>
       </form>

@@ -1,4 +1,5 @@
-const apiBaseURL = "http://localhost:3000";
+const apiBaseURL = "http://localhost:8888/";
+// const baseUrl = "https://tailor-backend.netlify.app/";
 
 export interface InvokeApiParams {
   baseURL?: string;
@@ -9,7 +10,7 @@ export interface InvokeApiParams {
 }
 
 export interface ApiErrorResponse {
-  code: number;
+  status: number;
   message: string;
   [key: string]: any;
 }
@@ -54,13 +55,13 @@ export async function invokeApi<T = any>({
       });
 
       // Handle unauthorized
-      if (response.status === 403) {
+      if (response.status === 403 || response.status === 401) {
         localStorage.clear();
         window.location.href = "/login";
       }
 
       return {
-        code: response.status,
+        status: response.status,
         message: (data as any)?.message || "An error occurred",
       };
     }
@@ -69,7 +70,7 @@ export async function invokeApi<T = any>({
   } catch (error) {
     console.log("<===Api-Error===>", { path, error });
     return {
-      code: 500,
+      status: 500,
       message: "Network error",
     };
   }

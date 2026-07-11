@@ -18,6 +18,8 @@ const sectionTitles: Record<string, string> = {
   dashboard: "Dashboard",
   customers: "Customers",
   "add-customer": "Add Customer",
+  "edit-customer": "Edit Customer",
+  "customer-detail": "Customer Detail",
   orders: "Orders",
   "add-order": "Add Order",
   profile: "Profile",
@@ -27,6 +29,8 @@ const breadcrumbPaths: Record<string, string[]> = {
   dashboard: ["Dashboard"],
   customers: ["Dashboard", "Customers"],
   "add-customer": ["Dashboard", "Customers", "Add Customer"],
+  "edit-customer": ["Dashboard", "Customers", "Edit Customer"],
+  "customer-detail": ["Dashboard", "Customers", "Customer Detail"],
   orders: ["Dashboard", "Orders"],
   "add-order": ["Dashboard", "Orders", "Add Order"],
   profile: ["Dashboard", "Profile"],
@@ -58,14 +62,13 @@ export default function Header({
 
   const handleConfirmSignOut = async () => {
     setIsBtnLoading(true);
-
     if (true) {
+      navigate("/login");
       if (onLogout) {
         onLogout();
       }
       setShowSignOutModal(false);
       localStorage.clear();
-      navigate("/login");
       setIsBtnLoading(false);
       enqueueSnackbar("Logout successfully", { variant: "success" });
     } else {
