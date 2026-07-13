@@ -1,5 +1,5 @@
-const apiBaseURL = "http://localhost:8888/";
-// const baseUrl = "https://tailor-backend.netlify.app/";
+// const apiBaseURL = "http://localhost:8888/";
+const apiBaseURL = "https://tailor-backend.netlify.app/";
 
 export interface InvokeApiParams {
   baseURL?: string;
