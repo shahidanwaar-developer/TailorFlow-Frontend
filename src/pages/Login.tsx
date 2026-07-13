@@ -60,17 +60,13 @@ export default function Login() {
                     <div className="flex h-full w-full flex-col justify-center gap-7 px-8 py-8 xl:px-12 xl:py-10">
                         <div>
                             <div className="portal-brand">
-                                <div className="portal-brand-icon">
-                                    <Icon icon="mdi:sewing-machine" className="text-2xl" />
-                                </div>
-
-                                <div>
-                                    <h1 className="text-[22px] font-bold leading-none text-white">
-                                        TailorFlow
-                                    </h1>
-                                    <p className="mt-1 text-[12px] text-white/70">
-                                        Smart Tailoring Management
-                                    </p>
+                                <div className="flex items-center">
+                                    <img
+                                        src="/logo3.png"
+                                        alt="Logo"
+                                        width="55%"
+                                        className="flex h-full me-auto"
+                                    />
                                 </div>
                             </div>
 
@@ -122,15 +118,13 @@ export default function Login() {
                     <div className="portal-auth-card">
                         {/* Mobile Brand */}
                         <div className="portal-brand mb-6 lg:mb-0 lg:hidden">
-                            <div className="portal-brand-icon">
-                                <Icon icon="mdi:sewing-machine" className="text-2xl" />
-                            </div>
-
-                            <div>
-                                <h1 className="portal-brand-title">TailorFlow</h1>
-                                <p className="portal-brand-subtitle">
-                                    Smart Tailoring Management
-                                </p>
+                            <div className="flex items-center">
+                                <img
+                                    src="/logo3.png"
+                                    alt="Logo"
+                                    width="250px"
+                                    className="flex h-full me-auto"
+                                />
                             </div>
                         </div>
 
