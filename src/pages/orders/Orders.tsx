@@ -31,21 +31,6 @@ const avatarColors = [
   "bg-cyan-100 text-cyan-700",
 ];
 
-const orderStatuses: Array<"all" | OrderStatus> = [
-  "all",
-  "Pending",
-  "In Progress",
-  "Completed",
-  "Delivered",
-];
-
-const paymentStatuses: Array<"all" | PaymentStatus> = [
-  "all",
-  "Unpaid",
-  "Partial",
-  "Paid",
-];
-
 function getInitials(name?: string) {
   if (!name) return "CU";
 
@@ -121,10 +106,10 @@ export default function OrdersPage() {
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState("");
 
-  const [statusFilter, setStatusFilter] =
+  const [statusFilter] =
     useState<"all" | OrderStatus>("all");
 
-  const [paymentFilter, setPaymentFilter] =
+  const [paymentFilter] =
     useState<"all" | PaymentStatus>("all");
 
   const [showDeleteModal, setShowDeleteModal] =
@@ -421,7 +406,7 @@ export default function OrdersPage() {
           {/* Stats Cards */}
           <div className="order-1 mb-4 grid grid-cols-2 gap-2 sm:gap-3 lg:order-2 lg:grid-cols-4">
             {statsCards.map(
-              (card, index) => (
+              (card) => (
                 <div
                   key={card.label}
                   className={`portal-card flex items-center gap-2 p-3 sm:gap-4 sm:p-5 ${false

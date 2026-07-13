@@ -54,17 +54,6 @@ const formatDate = (value?: Date | string) => {
     }).format(date);
 };
 
-const getInitials = (name?: string) => {
-    if (!name?.trim()) return "CU";
-
-    return name
-        .trim()
-        .split(/\s+/)
-        .slice(0, 2)
-        .map((word) => word.charAt(0).toUpperCase())
-        .join("");
-};
-
 const displayValue = (
     value: string | number | boolean | null | undefined,
     suffix = ""

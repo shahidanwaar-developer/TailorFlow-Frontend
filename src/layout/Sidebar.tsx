@@ -1,5 +1,4 @@
 import { Icon } from "@iconify/react";
-import { useState } from "react";
 
 interface SidebarProps {
   activeSection: string;
@@ -23,8 +22,6 @@ export default function Sidebar({
   isOpen,
   onClose,
 }: SidebarProps) {
-  const [isLoading, setIsLoading] = useState(true);
-  const [expandedSection, setExpandedSection] = useState("");
 
   return (
     <>

@@ -6,7 +6,6 @@ import { useLocation, useNavigate, useParams } from "react-router-dom";
 import type { CustomerType } from "../../lib/type";
 import type {
   OrderFormType,
-  OrderStatus,
   SuitType,
 } from "../../lib/orderType";
 

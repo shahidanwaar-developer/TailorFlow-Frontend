@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { Icon } from "@iconify/react";
 import { useNavigate } from "react-router-dom";
 import { enqueueSnackbar } from "notistack";
@@ -6,7 +6,7 @@ import { login_admin } from "../DAL/auth";
 import { useTailorContext } from "../contexts/TailorContext";
 
 export default function Login() {
-    const { tailorDetail, setTailorDetail } = useTailorContext();
+    const { setTailorDetail } = useTailorContext();
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [showPassword, setShowPassword] = useState(false);

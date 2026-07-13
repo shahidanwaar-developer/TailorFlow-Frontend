@@ -32,7 +32,7 @@ export default function CustomersPage() {
     const [customers, setCustomers] = useState<CustomerType[]>([]);
     const [loading, setLoading] = useState(true);
     const [search, setSearch] = useState("");
-    const [isNotify, setIsNotify] = useState("all");
+    const [isNotify,] = useState("all");
     const [showDeleteModal, setShowDeleteModal] = useState(false);
     const [isBtnLoading, setIsBtnLoading] = useState(false);
     const [selectedCustomer, setSelectedCustomer] =

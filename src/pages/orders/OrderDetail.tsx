@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { Icon } from "@iconify/react";
-import { enqueueSnackbar } from "notistack";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 
 import type {
@@ -11,23 +10,7 @@ import type {
   SuitType,
 } from "../../lib/orderType";
 
-import {
-  get_order_by_id,
-  update_order_status_by_id,
-} from "../../DAL/order";
-
 import { CustomLoader } from "../../components/CustomLoader";
-
-interface OrderDetailProps {
-  initialOrder?: Partial<OrderType>;
-}
-
-const orderStatuses: OrderStatus[] = [
-  "Pending",
-  "In Progress",
-  "Completed",
-  "Delivered",
-];
 
 const formatDate = (value?: Date | string | null) => {
   if (!value) return "Not available";
@@ -119,37 +102,16 @@ const getPaymentStatusClass = (status?: PaymentStatus) => {
   }
 };
 
-export default function OrderDetail({
-  initialOrder,
-}: OrderDetailProps) {
+export default function OrderDetail() {
   const navigate = useNavigate();
   const { id } = useParams();
   const { state } = useLocation();
 
-  const locationOrder =
-    state?.order && typeof state.order === "object"
-      ? state.order
-      : state;
-
   const [order, setOrder] = useState<Partial<OrderType>>({
-    ...initialOrder,
-    ...(locationOrder || {}),
+    ...(state || {}),
   });
 
   const [isPageLoading, setIsPageLoading] = useState(false);
-  const [isStatusLoading, setIsStatusLoading] = useState(false);
-
-  const [selectedStatus, setSelectedStatus] = useState<OrderStatus>(
-    order.orderStatus || "Pending"
-  );
-
-  const [paymentDone, setPaymentDone] = useState(
-    order.paymentStatus === "Paid"
-  );
-
-  const [pendingAmount, setPendingAmount] = useState(
-    Number(order.remainingAmount) || 0
-  );
 
   const customer =
     order.customerId && typeof order.customerId === "object"
@@ -176,180 +138,12 @@ export default function OrderDetail({
     ) &&
     deadlineTime < new Date().setHours(0, 0, 0, 0);
 
-  const orderNumber =
-    String(orderId || "").slice(-8).toUpperCase() || "—";
-
-  async function getOrderDetail() {
-    if (!id) return;
-
-    setIsPageLoading(true);
-
-    const response = await get_order_by_id(id);
-
-    console.log(response, "Order detail API response.......");
-
-    if (response?.status === 200 || response?.status === 201) {
-      const orderData = response?.order || response?.data || response;
-
-      setOrder(orderData);
-      setSelectedStatus(orderData?.orderStatus || "Pending");
-      setPaymentDone(orderData?.paymentStatus === "Paid");
-      setPendingAmount(Number(orderData?.remainingAmount) || 0);
-    } else {
-      enqueueSnackbar(
-        response?.message || "Cannot get order detail",
-        {
-          variant: "error",
-        }
-      );
-    }
-
-    setIsPageLoading(false);
-  }
-
-  const handleStatusUpdate = async () => {
-    if (!orderId) return;
-
-    if (
-      selectedStatus === "Delivered" &&
-      !paymentDone &&
-      Number(pendingAmount) < 0
-    ) {
-      enqueueSnackbar("Pending amount cannot be negative", {
-        variant: "warning",
-      });
-
-      return;
-    }
-
-    if (
-      selectedStatus === "Delivered" &&
-      !paymentDone &&
-      Number(pendingAmount) > Number(order.totalAmount || 0)
-    ) {
-      enqueueSnackbar(
-        "Pending amount cannot be greater than total amount",
-        {
-          variant: "warning",
-        }
-      );
-
-      return;
-    }
-
-    setIsStatusLoading(true);
-
-    const statusObject: {
-      orderStatus: OrderStatus;
-      paymentDone?: boolean;
-      pendingAmount?: number;
-    } = {
-      orderStatus: selectedStatus,
-    };
-
-    if (selectedStatus === "Delivered") {
-      statusObject.paymentDone = paymentDone;
-
-      if (!paymentDone) {
-        statusObject.pendingAmount = Number(pendingAmount) || 0;
-      }
-    }
-
-    console.log(statusObject, "Order status object.......");
-
-    const response = await update_order_status_by_id(
-      statusObject,
-      orderId
-    );
-
-    console.log(response, "Order status API response.......");
-
-    if (response?.status === 200 || response?.status === 201) {
-      const updatedOrder =
-        response?.order ||
-        response?.data ||
-        (response?._id ? response : null);
-
-      if (updatedOrder) {
-        setOrder((prev) => ({
-          ...prev,
-          ...updatedOrder,
-        }));
-
-        setPaymentDone(updatedOrder.paymentStatus === "Paid");
-        setPendingAmount(Number(updatedOrder.remainingAmount) || 0);
-      } else {
-        const totalAmount = Number(order.totalAmount || 0);
-
-        const updatedRemainingAmount =
-          selectedStatus === "Delivered"
-            ? paymentDone
-              ? 0
-              : Number(pendingAmount) || 0
-            : Number(order.remainingAmount) || 0;
-
-        const updatedAdvancePaid =
-          selectedStatus === "Delivered"
-            ? paymentDone
-              ? totalAmount
-              : Math.max(totalAmount - updatedRemainingAmount, 0)
-            : Number(order.advancePaid) || 0;
-
-        const updatedPaymentStatus: PaymentStatus | undefined =
-          selectedStatus === "Delivered"
-            ? paymentDone || updatedRemainingAmount === 0
-              ? "Paid"
-              : updatedAdvancePaid > 0
-                ? "Partial"
-                : "Unpaid"
-            : order.paymentStatus;
-
-        setOrder((prev) => ({
-          ...prev,
-          orderStatus: selectedStatus,
-          paymentStatus: updatedPaymentStatus,
-          remainingAmount: updatedRemainingAmount,
-          advancePaid: updatedAdvancePaid,
-          deliveredAt:
-            selectedStatus === "Delivered"
-              ? new Date()
-              : prev.deliveredAt,
-        }));
-      }
-
-      enqueueSnackbar(
-        response?.message || "Order status updated successfully",
-        {
-          variant: "success",
-        }
-      );
-    } else {
-      enqueueSnackbar(
-        response?.message || "Cannot update order status",
-        {
-          variant: "error",
-        }
-      );
-    }
-
-    setIsStatusLoading(false);
-  };
-
   useEffect(() => {
-    if (!locationOrder?._id && !initialOrder?._id && id) {
-      getOrderDetail();
+    if (state?._id) {
+      setOrder({ ...state });
+      setIsPageLoading(false);
     }
-  }, [id]);
-
-  useEffect(() => {
-    setSelectedStatus(order.orderStatus || "Pending");
-    setPaymentDone(order.paymentStatus === "Paid");
-    setPendingAmount(Number(order.remainingAmount) || 0);
-  }, [
-    order.orderStatus,
-    order.paymentStatus,
-    order.remainingAmount,
-  ]);
+  }, [state]);
 
   if (isPageLoading) {
     return (
@@ -927,12 +721,11 @@ function SuitCard({ suit, index }: SuitCardProps) {
               color: suit.clothColor || "#64748b",
             }}
           />
-          </div>
+        </div>
       </div>
 
       <div className="space-y-4 p-4">
         <SuitValue
-          label="Cloth Details"
           value={suit.clothDetails?.trim() || "No cloth details added."}
         />
       </div>
@@ -941,12 +734,11 @@ function SuitCard({ suit, index }: SuitCardProps) {
 }
 
 interface SuitValueProps {
-  label: string;
   value: string;
   color?: string;
 }
 
-function SuitValue({ label, value, color }: SuitValueProps) {
+function SuitValue({ value, color }: SuitValueProps) {
   return (
     <div>
       <div className="mt-1 flex items-start gap-2">
