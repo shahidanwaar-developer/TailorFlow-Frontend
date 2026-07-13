@@ -24,28 +24,48 @@ interface DashboardRecentOrder {
 
 interface DashboardStats {
     totalCustomers: number;
-    totalOrders: number;
-    pendingOrders: number;
-    inProgressOrders: number;
-    completedOrders: number;
-    deliveredOrders: number;
-    totalPendingPayment: number;
-    todayDeadlines: number;
-    upcomingDeadlines: number;
     recentOrders: DashboardRecentOrder[];
+    orders: {
+        totalOrders: number;
+        pendingOrders: number;
+        inProgressOrders: number;
+        completedOrders: number;
+        deliveredOrders: number;
+    };
+    payment: {
+        totalPending: number;
+        totalEarned: number;
+        earnedthismonth: number;
+    };
+    deadlines: {
+        overdue: number;
+        today: number;
+        tomorrow: number;
+        upcoming: number;
+    },
 }
 
 const initialDashboardStats: DashboardStats = {
     totalCustomers: 0,
-    totalOrders: 0,
-    pendingOrders: 0,
-    inProgressOrders: 0,
-    completedOrders: 0,
-    deliveredOrders: 0,
-    totalPendingPayment: 0,
-    todayDeadlines: 0,
-    upcomingDeadlines: 0,
     recentOrders: [],
+    orders: {
+        totalOrders: 0,
+        pendingOrders: 0,
+        inProgressOrders: 0,
+        completedOrders: 0,
+        deliveredOrders: 0,
+    },
+    payment: {
+        totalPending: 0,
+        totalEarned: 0,
+        earnedthismonth: 0,
+    },
+    deadlines: {
+        overdue: 0,
+        today: 0,
+        tomorrow: 0,
+        upcoming: 0,
+    },
 };
 
 const avatarColors = [
@@ -188,12 +208,12 @@ export default function DashboardPage() {
                     "bg-blue-100 text-blue-700 dark:bg-blue-950/40 dark:text-blue-300",
                 onClick: () => navigate("/orders"),
             },
-            
+
             {
                 label: "Overdue Orders",
                 value: dashboardStats?.deadlines?.overdue || 0,
                 icon: "lucide:clock-3",
-                    iconClass:
+                iconClass:
                     "bg-red-100 text-red-700 dark:bg-red-950/40 dark:text-red-300",
                 onClick: () => navigate("/orders"),
             },
@@ -246,51 +266,51 @@ export default function DashboardPage() {
     ];
 
     const deadlineCards = [
-    {
-        label: "Overdue Orders",
-        value: dashboardStats?.deadlines?.overdue ?? 0,
-        description:
-            (dashboardStats?.deadlines?.overdue ?? 0) === 1
-                ? "1 order has passed its deadline."
-                : `${dashboardStats?.deadlines?.overdue ?? 0} orders have passed their deadlines.`,
-        icon: "lucide:triangle-alert",
-        iconClass:
-            "bg-red-100 text-red-700 dark:bg-red-950/40 dark:text-red-300",
-    },
-    {
-        label: "Due Today",
-        value: dashboardStats?.deadlines?.today ?? 0,
-        description:
-            (dashboardStats?.deadlines?.today ?? 0) === 1
-                ? "1 order is scheduled for completion today."
-                : `${dashboardStats?.deadlines?.today ?? 0} orders are scheduled for completion today.`,
-        icon: "lucide:calendar-clock",
-        iconClass:
-            "bg-orange-100 text-orange-700 dark:bg-orange-950/40 dark:text-orange-300",
-    },
-    {
-        label: "Due Tomorrow",
-        value: dashboardStats?.deadlines?.tomorrow ?? 0,
-        description:
-            (dashboardStats?.deadlines?.tomorrow ?? 0) === 1
-                ? "1 order is scheduled for completion tomorrow."
-                : `${dashboardStats?.deadlines?.tomorrow ?? 0} orders are scheduled for completion tomorrow.`,
-        icon: "lucide:calendar-check-2",
-        iconClass:
-            "bg-amber-100 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300",
-    },
-    {
-        label: "Upcoming Deadlines",
-        value: dashboardStats?.deadlines?.upcoming ?? 0,
-        description:
-            (dashboardStats?.deadlines?.upcoming ?? 0) === 1
-                ? "1 order is due within the next 7 days."
-                : `${dashboardStats?.deadlines?.upcoming ?? 0} orders are due within the next 7 days.`,
-        icon: "lucide:calendar-days",
-        iconClass:
-            "bg-primary-100 text-primary-700 dark:bg-primary-950/40 dark:text-primary-300",
-    },
-];
+        {
+            label: "Overdue Orders",
+            value: dashboardStats?.deadlines?.overdue || 0,
+            description:
+                (dashboardStats?.deadlines?.overdue ?? 0) === 1
+                    ? "1 order has passed its deadline."
+                    : `${dashboardStats?.deadlines?.overdue ?? 0} orders have passed their deadlines.`,
+            icon: "lucide:triangle-alert",
+            iconClass:
+                "bg-red-100 text-red-700 dark:bg-red-950/40 dark:text-red-300",
+        },
+        {
+            label: "Due Today",
+            value: dashboardStats?.deadlines?.today ?? 0,
+            description:
+                (dashboardStats?.deadlines?.today ?? 0) === 1
+                    ? "1 order is scheduled for completion today."
+                    : `${dashboardStats?.deadlines?.today ?? 0} orders are scheduled for completion today.`,
+            icon: "lucide:calendar-clock",
+            iconClass:
+                "bg-orange-100 text-orange-700 dark:bg-orange-950/40 dark:text-orange-300",
+        },
+        {
+            label: "Due Tomorrow",
+            value: dashboardStats?.deadlines?.tomorrow ?? 0,
+            description:
+                (dashboardStats?.deadlines?.tomorrow ?? 0) === 1
+                    ? "1 order is scheduled for completion tomorrow."
+                    : `${dashboardStats?.deadlines?.tomorrow ?? 0} orders are scheduled for completion tomorrow.`,
+            icon: "lucide:calendar-check-2",
+            iconClass:
+                "bg-amber-100 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300",
+        },
+        {
+            label: "Upcoming Deadlines",
+            value: dashboardStats?.deadlines?.upcoming ?? 0,
+            description:
+                (dashboardStats?.deadlines?.upcoming ?? 0) === 1
+                    ? "1 order is due within the next 7 days."
+                    : `${dashboardStats?.deadlines?.upcoming ?? 0} orders are due within the next 7 days.`,
+            icon: "lucide:calendar-days",
+            iconClass:
+                "bg-primary-100 text-primary-700 dark:bg-primary-950/40 dark:text-primary-300",
+        },
+    ];
 
     async function getDashboardStats() {
         setLoading(true);
@@ -416,8 +436,8 @@ export default function DashboardPage() {
                         <div className="min-w-0 flex-1">
                             <h3
                                 className={`truncate font-bold leading-none text-slate-950 dark:text-white ${card.isCurrency
-                                        ? "text-[15px] sm:text-[20px]"
-                                        : "text-[20px] sm:text-[28px]"
+                                    ? "text-[15px] sm:text-[20px]"
+                                    : "text-[20px] sm:text-[28px]"
                                     }`}
                             >
                                 {card.value}

@@ -77,7 +77,7 @@ export default function AddEditCustomer({ }: AddEditCustomerProps) {
   const { id } = useParams();
   const { state } = useLocation();
   const navigate = useNavigate();
-  const {tailorDetail} = useTailorContext();
+  const { tailorDetail } = useTailorContext();
   const [isLoading, setIsLoading] = useState(false);
   const [form, setForm] = useState(emptyCustomerObject);
 
@@ -159,7 +159,7 @@ export default function AddEditCustomer({ }: AddEditCustomerProps) {
             type="button"
             onClick={() => navigate(-1)}
             aria-label="Go back"
-            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] border border-slate-200 bg-white text-slate-600 shadow-sm transition hover:border-primary-300 hover:bg-primary-50 hover:text-primary-700 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-primary-800 dark:hover:bg-primary-950/35 dark:hover:text-primary-300"
+            className="back-icon-btn"
           >
             <Icon icon="solar:arrow-left-linear" className="text-xl" />
           </button>
@@ -180,7 +180,7 @@ export default function AddEditCustomer({ }: AddEditCustomerProps) {
       <form onSubmit={handleSubmit} className="space-y-4">
         {/* Customer Info */}
         <div className="portal-card">
-          <div className="portal-card-header">
+          <div className="portal-card-header mb-0">
             <div>
               <h2 className="portal-card-title">Customer Information</h2>
               <p className="portal-card-description">
@@ -189,7 +189,7 @@ export default function AddEditCustomer({ }: AddEditCustomerProps) {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
+          <div className="grid grid-cols-1 gap-3 md:gap-4 md:grid-cols-2 xl:grid-cols-4">
             <div className="portal-field">
               <label className="portal-label">Customer Name*</label>
               <input
@@ -234,7 +234,7 @@ export default function AddEditCustomer({ }: AddEditCustomerProps) {
               />
             </div>
 
-            <label className="flex items-center gap-3 rounded-[10px]  dark:border-slate-800 dark:bg-slate-950">
+            <label className="flex items-center gap-3 rounded-[10px]  dark:border-slate-800 dark:bg-slate-800">
               <input
                 type="checkbox"
                 checked={form.isNotify}
@@ -250,7 +250,7 @@ export default function AddEditCustomer({ }: AddEditCustomerProps) {
 
         {/* Measurements */}
         <div className="portal-card">
-          <div className="portal-card-header">
+          <div className="portal-card-header mb-0">
             <div>
               <h2 className="portal-card-title">Measurements</h2>
               <p className="portal-card-description">
@@ -259,7 +259,7 @@ export default function AddEditCustomer({ }: AddEditCustomerProps) {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5">
+          <div className="grid grid-cols-2 gap-3 md:gap-4 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5">
             {numberFields.map((field) => (
               <div key={field.name} className="portal-field">
                 <label className="portal-label">{field.label}</label>
@@ -296,7 +296,7 @@ export default function AddEditCustomer({ }: AddEditCustomerProps) {
 
         {/* Options */}
         <div className="portal-card">
-          <div className="portal-card-header">
+          <div className="portal-card-header mb-0">
             <div>
               <h2 className="portal-card-title">Stitching Options</h2>
               <p className="portal-card-description">
@@ -305,7 +305,7 @@ export default function AddEditCustomer({ }: AddEditCustomerProps) {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+          <div className="grid grid-cols-2 gap-3 md:gap-4 sm:grid-cols-4">
             {booleanFields.map((field) => (
               <label
                 key={field.name}
@@ -329,7 +329,7 @@ export default function AddEditCustomer({ }: AddEditCustomerProps) {
 
         {/* Notes */}
         <div className="portal-card">
-          <div className="portal-card-header">
+          <div className="portal-card-header mb-0">
             <div>
               <h2 className="portal-card-title">Notes</h2>
               <p className="portal-card-description">
@@ -338,7 +338,7 @@ export default function AddEditCustomer({ }: AddEditCustomerProps) {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-3 md:gap-4 md:grid-cols-2">
             <div className="portal-field">
               <label className="portal-label">Message</label>
               <textarea

@@ -113,7 +113,7 @@ export default function CustomersPage() {
         setIsBtnLoading(true);
         const response = await delete_customer_by_id(selectedCustomer._id);
 
-        if (response?.status === 200  ) {
+        if (response?.status === 200) {
             setCustomers((previousCustomers) =>
                 previousCustomers.filter(
                     (customer) => customer._id !== selectedCustomer._id
@@ -151,8 +151,14 @@ export default function CustomersPage() {
             <div className="portal-container">
                 <div className=" flex flex-col">
                     <div className="mb-5 order-2 lg:order-1 flex flex-wrap flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
-                        <div className="min-w-">
-                            <h1 className="portal-page-title text-nowrap">All Customers</h1>
+                        <div className="min-w-0">
+                            <h1 className="portal-page-title">
+                                All Customers
+                            </h1>
+
+                            <p className="portal-page-description">
+                                View and manage customer profiles, contact details and measurements.
+                            </p>
                         </div>
 
                         <div className="flex w-full ms-auto flex-col gap-3 sm:flex-row lg:w-auto">
@@ -313,7 +319,7 @@ export default function CustomersPage() {
                         </tbody>
                     </table>
 
-                    <div className="flex flex-col gap-3 border-t border-slate-100 px-4 py-3 dark:border-slate-800 sm:flex-row sm:items-center sm:justify-between">
+                    {/* <div className="flex flex-col gap-3 border-t border-slate-100 px-4 py-3 dark:border-slate-800 sm:flex-row sm:items-center sm:justify-between">
                         <p className="text-[13px] text-slate-500 dark:text-slate-400">
                             Showing {filteredCustomers.length > 0 ? 1 : 0} to {filteredCustomers.length} of {totalCustomers} customers
                         </p>
@@ -352,7 +358,7 @@ export default function CustomersPage() {
                                 ))}
                             </div>
                         )}
-                    </div>
+                    </div> */}
                 </div>
 
                 {/* Mobile Cards */}
@@ -426,7 +432,14 @@ export default function CustomersPage() {
                                 </div>
 
                                 <div className="mt-4 flex justify-end gap-2 border-t border-slate-100 pt-3 dark:border-slate-800">
-                                    <button className="inline-flex h-9 w-9 items-center justify-center rounded-[8px] bg-slate-50 text-blue-600 transition-colors hover:bg-slate-100 dark:bg-slate-800 dark:text-blue-400 dark:hover:bg-slate-700">
+                                    <button
+                                        onClick={() => {
+                                            navigate(
+                                                "/customer-detail/" + customer._id,
+                                                { state: customer }
+                                            );
+                                        }}
+                                        className="inline-flex h-9 w-9 items-center justify-center rounded-[8px] bg-slate-50 text-blue-600 transition-colors hover:bg-slate-100 dark:bg-slate-800 dark:text-blue-400 dark:hover:bg-slate-700">
                                         <Icon icon="lucide:eye" className="h-4 w-4" />
                                     </button>
 

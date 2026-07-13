@@ -326,10 +326,14 @@ export default function OrdersPage() {
         <div className="flex flex-col">
           {/* Header */}
           <div className="order-2 mb-5 flex flex-col gap-4 lg:order-1 lg:flex-row lg:items-start lg:justify-between">
-            <div>
-              <h1 className="portal-page-title text-nowrap">
+            <div className="min-w-0">
+              <h1 className="portal-page-title">
                 All Orders
               </h1>
+
+              <p className="portal-page-description">
+                Track and manage orders, payments, progress, and upcoming delivery deadlines.
+              </p>
             </div>
 
             <div className="ml-auto flex w-full flex-col gap-3 sm:flex-row sm:flex-wrap lg:w-auto lg:flex-nowrap">
