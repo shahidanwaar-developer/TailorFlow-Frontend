@@ -433,7 +433,7 @@ export default function OrderDetail({
 
           <div className="p-4 sm:p-5 lg:p-6">
             <div className="relative flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
-              <div className="flex min-w-0 items-center gap-4 sm:gap-5">
+              <div className="flex-1 min-w-0 items-center gap-4 sm:gap-5">
                 <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-primary-600 text-[17px] font-bold text-white shadow-sm shadow-primary-600/25 sm:h-16 sm:w-16 sm:text-[19px]">
                   {getInitials(customer.name)}
                 </div>
@@ -485,7 +485,7 @@ export default function OrderDetail({
               </div>
 
               {hasQuickContact && (
-                <div className="grid w-full grid-cols-1 gap-2.5 sm:grid-cols-3 lg:w-auto lg:min-w-[450px]">
+                <div className="flex w-auto flex-col gap-2.5 sm:flex-row lg:w-auto lg:justify-end lg:min-w-[450px]">
                   {customer.phone && (
                     <a
                       href={`tel:${customer.phone}`}
@@ -739,109 +739,6 @@ export default function OrderDetail({
             </div>
           )}
         </section>
-
-        <section className="rounded-[16px] border border-slate-200 bg-white p-4 shadow-[0_4px_18px_rgba(15,23,42,0.05)] dark:border-slate-700 dark:bg-slate-800 sm:p-5 lg:p-6">
-          <div className="mb-5 flex items-center gap-3">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] bg-blue-100 text-blue-700 dark:bg-blue-950/40 dark:text-blue-300">
-              <Icon icon="lucide:refresh-cw" className="h-5 w-5" />
-            </div>
-
-            <div className="min-w-0">
-              <h2 className="text-[17px] font-bold text-slate-950 dark:text-white">
-                Update Order Status
-              </h2>
-
-              <p className="mt-1 text-[13px] leading-5 text-slate-500 dark:text-slate-400">
-                Change the current order stage and finalize payment at delivery.
-              </p>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 gap-4 lg:grid-cols-[1fr_1fr_auto] lg:items-end">
-            <div className="portal-field">
-              <label className="portal-label">Order Status</label>
-
-              <select
-                value={selectedStatus}
-                onChange={(e) =>
-                  setSelectedStatus(e.target.value as OrderStatus)
-                }
-                className="portal-input"
-              >
-                {orderStatuses.map((status) => (
-                  <option key={status} value={status}>
-                    {status}
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            {selectedStatus === "Delivered" ? (
-              <div className="space-y-3">
-                <label className="flex items-center gap-3 rounded-[10px] border border-slate-200 bg-slate-50 px-4 py-2.5 dark:border-slate-700 dark:bg-slate-950">
-                  <input
-                    type="checkbox"
-                    checked={paymentDone}
-                    onChange={(e) => setPaymentDone(e.target.checked)}
-                    className="portal-checkbox"
-                  />
-
-                  <span className="text-[13px] font-semibold text-slate-700 dark:text-slate-200">
-                    Full payment received
-                  </span>
-                </label>
-
-                {!paymentDone && (
-                  <div className="portal-field">
-                    <label className="portal-label">Pending Amount</label>
-
-                    <div className="portal-input-wrap">
-                      <Icon
-                        icon="lucide:wallet-minimal"
-                        className="portal-input-icon"
-                      />
-
-                      <input
-                        type="number"
-                        min="0"
-                        value={pendingAmount}
-                        onChange={(e) =>
-                          setPendingAmount(Number(e.target.value) || 0)
-                        }
-                        className="portal-input-with-icon"
-                        placeholder="Enter pending amount"
-                      />
-                    </div>
-                  </div>
-                )}
-              </div>
-            ) : (
-              <div className="flex min-h-10 items-center rounded-[10px] border border-slate-200 bg-slate-50 px-4 py-3 text-[13px] leading-6 text-slate-600 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-300">
-                Payment completion is required only when marking the order as
-                delivered.
-              </div>
-            )}
-
-            <button
-              type="button"
-              onClick={handleStatusUpdate}
-              disabled={isStatusLoading}
-              className="portal-btn portal-btn-primary w-full lg:w-auto"
-            >
-              {isStatusLoading ? (
-                <>
-                  <span className="portal-loader" />
-                  Updating...
-                </>
-              ) : (
-                <>
-                  <Icon icon="lucide:refresh-cw" className="h-4 w-4" />
-                  Update Status
-                </>
-              )}
-            </button>
-          </div>
-        </section>
       </div>
     </div>
   );
@@ -1017,7 +914,20 @@ function SuitCard({ suit, index }: SuitCardProps) {
         <Icon icon="famicons:shirt-sharp" className="w-8 h-5" color={suit.clothColor} />
      <Icon icon="ph:pants-fill" className="w-8 h-5" color={suit.clothColor} />
      </div> */}
-      <Icon icon="ion:shirt" className="w-10 h-10" color={suit.clothColor} />
+        <div className="flex">
+          <Icon
+            // icon="ion:shirt"
+            icon="pinhead:tshirt-on-clothes-hanger-and-folded-linens"
+            className="
+    h-10 w-10
+    drop-shadow-[0_0_1px_rgba(0,0,0,0.4)]
+    dark:drop-shadow-[0_0_1px_rgba(255,255,255,0.9)]
+  "
+            style={{
+              color: suit.clothColor || "#64748b",
+            }}
+          />
+          </div>
       </div>
 
       <div className="space-y-4 p-4">

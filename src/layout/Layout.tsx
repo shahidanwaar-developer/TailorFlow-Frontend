@@ -2,18 +2,17 @@ import { useState } from "react";
 import Sidebar from "./Sidebar";
 import Header from "./Header";
 import { Outlet } from "react-router-dom";
+import { useTailorContext } from "../contexts/TailorContext";
 
 interface LayoutProps {
   activeSection: string;
   onSectionChange: (section: string) => void;
-  onLogout?: () => void;
   onClose?: () => void;
 }
 
 export default function WebLayout({
   activeSection,
   onSectionChange,
-  onLogout,
 }: LayoutProps) {
 
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
@@ -35,11 +34,9 @@ export default function WebLayout({
         <Header
           onToggleSidebar={toggleSidebar}
           isSidebarOpen={isSidebarOpen}
-          onLogout={onLogout}
           onSectionChange={onSectionChange}
           currentSection={activeSection}
         />
-
         <main className="flex-1 overflow-auto p-5 py-3 bg-gray-50 dark:bg-gray-900">
           <Outlet />
         </main>

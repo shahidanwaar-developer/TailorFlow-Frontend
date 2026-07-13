@@ -17,12 +17,12 @@ export const useTheme = () => {
 
 export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [isDark, setIsDark] = useState(() => {
-    const saved = localStorage.getItem('mailcub-theme');
+    const saved = localStorage.getItem('tailorflow-theme');
     return saved ? JSON.parse(saved) : false;
   });
 
   useEffect(() => {
-    localStorage.setItem('mailcub-theme', JSON.stringify(isDark));
+    localStorage.setItem('tailorflow-theme', JSON.stringify(isDark));
     if (isDark) {
       document.documentElement.classList.add('dark');
     } else {

@@ -140,11 +140,6 @@ export default function CustomersPage() {
         getCustomersListing();
     }, []);
 
-    useEffect(() => {
-        console.log(totalCustomers, customers, filteredCustomers, activeCustomers, "gggggggggg");
-
-    }, [totalCustomers, filteredCustomers, activeCustomers]);
-
     if (loading) {
         return <div className="h-[400px]">
             <CustomLoader />
@@ -156,7 +151,7 @@ export default function CustomersPage() {
             <div className="portal-container">
                 <div className=" flex flex-col">
                     <div className="mb-5 order-2 lg:order-1 flex flex-wrap flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
-                        <div>
+                        <div className="min-w-">
                             <h1 className="portal-page-title text-nowrap">All Customers</h1>
                         </div>
 

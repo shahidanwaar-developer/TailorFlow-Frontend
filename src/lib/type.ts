@@ -34,3 +34,16 @@ export type CustomerType = {
   lastUpdated: Date;
   isDeleted: boolean;
 };
+
+export type TailorMasterType = {
+  id: string;
+  username: String;
+  email: String;
+  shopName: string;
+  phone: string
+};
+
+export type TailorContextType = undefined | {
+    tailorDetail: TailorMasterType,
+    setTailorDetail: (tailorDetail: TailorMasterType) => void
+}

@@ -4,6 +4,7 @@ import type { CustomerType, MeasurementType } from "../../lib/type";
 import { create_new_customer, update_customer_by_id } from "../../DAL/customer";
 import { enqueueSnackbar } from "notistack";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
+import { useTailorContext } from "../../contexts/TailorContext";
 
 interface AddEditCustomerProps {
   mode?: "add" | "edit";
@@ -76,10 +77,7 @@ export default function AddEditCustomer({ }: AddEditCustomerProps) {
   const { id } = useParams();
   const { state } = useLocation();
   const navigate = useNavigate();
-  console.log(state, "sssssssssssss");
-
-  const localAdmin = localStorage.getItem("tailor");
-  const admin = JSON.parse(localAdmin || "");
+  const {tailorDetail} = useTailorContext();
   const [isLoading, setIsLoading] = useState(false);
   const [form, setForm] = useState(emptyCustomerObject);
 
@@ -110,7 +108,7 @@ export default function AddEditCustomer({ }: AddEditCustomerProps) {
     e.preventDefault();
     setIsLoading(true);
     const customerObject = {
-      adminId: admin.id,
+      adminId: tailorDetail.id,
       name: form.name.trim(),
       phone: form.phone.trim(),
       email: form.email.trim().toLowerCase(),

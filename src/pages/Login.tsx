@@ -3,18 +3,10 @@ import { Icon } from "@iconify/react";
 import { useNavigate } from "react-router-dom";
 import { enqueueSnackbar } from "notistack";
 import { login_admin } from "../DAL/auth";
+import { useTailorContext } from "../contexts/TailorContext";
 
-interface LoginProps {
-    onLogin?: () => void;
-    // onSwitchToSignup?: () => void;
-    // onSwitchToForgotPassword?: () => void;
-}
-
-export default function Login({
-    onLogin,
-    // onSwitchToSignup,
-    // onSwitchToForgotPassword,
-}: LoginProps) {
+export default function Login() {
+    const { tailorDetail, setTailorDetail } = useTailorContext();
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [showPassword, setShowPassword] = useState(false);
@@ -35,15 +27,13 @@ export default function Login({
             email,
             password,
         });
-        console.log(response, "tttttttt");
         if (response.status === 200) {
-            console.log(response, "uuuuuuuuuu");
-
             enqueueSnackbar(response?.message || "Login successfully.", {
                 variant: "success",
             });
             localStorage.setItem("token", response.token);
             localStorage.setItem("tailor", JSON.stringify(response.admin));
+            setTailorDetail(response.admin);
             navigate(`/customers`, { replace: true });
             setIsLoading(false);
         } else {

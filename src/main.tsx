@@ -5,6 +5,7 @@ import App from './App.tsx'
 import { SnackbarProvider } from 'notistack';
 import { BrowserRouter } from "react-router-dom";
 import { ThemeProvider } from './contexts/ThemeContext.tsx';
+import { TailorContextProvider } from './contexts/TailorContext.tsx';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
@@ -17,11 +18,13 @@ createRoot(document.getElementById('root')!).render(
           horizontal: 'right',
         }}
       >
-        <BrowserRouter>
-          <div className='max-w-400 mx-auto h-full max-h-[100vh]'>
-            <App />
-          </div>
-        </BrowserRouter>
+        <TailorContextProvider>
+          <BrowserRouter>
+            <div className='max-w-400 mx-auto h-full max-h-[100vh]'>
+              <App />
+            </div>
+          </BrowserRouter>
+        </TailorContextProvider>
       </SnackbarProvider>
     </ThemeProvider>
   </StrictMode>,

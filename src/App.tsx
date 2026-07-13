@@ -9,6 +9,7 @@ import CustomerDetail from './pages/Customer/CustomerDetail';
 import OrdersPage from './pages/orders/Orders';
 import AddEditOrder from './pages/orders/AddEditOrder';
 import OrderDetail from './pages/orders/OrderDetail';
+import DashboardPage from './pages/Dashboard';
 
 function App() {
   const navigate = useNavigate();
@@ -37,12 +38,7 @@ function App() {
       element: (
         isUserLoggedIn ?
           <Navigate to="/customers" replace />
-          :
-          <Login
-            onLogin={() => {
-              navigate("/customers");
-            }}
-          />
+          :<Login />
       ),
     },
 
@@ -55,16 +51,12 @@ function App() {
           setActiveSection(section);
           navigate(`/${section}`);
         }}
-        onLogout={() => {
-          localStorage.removeItem("token");
-          navigate("/login");
-        }}
       />
         : <Navigate to="/login" replace />,
       children: [
         {
           path: "dashboard",
-          element: <>Dashboard Page</>,
+          element: <DashboardPage />,
         },
         {
           path: "customers",

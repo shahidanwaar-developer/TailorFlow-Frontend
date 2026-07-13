@@ -9,12 +9,12 @@ interface SidebarProps {
 }
 
 const menuItems = [
-  { id: "dashboard", label: "Dashboard", icon: "lucide:bar-chart-3" },
   { id: "customers", label: "Customers", icon: "lucide:users" },
-  { id: "add-customer", label: "Add Customer", icon: "lucide:user-plus" },
+  // { id: "add-customer", label: "Add Customer", icon: "lucide:user-plus" },
   { id: "orders", label: "Orders", icon: "lucide:shopping-cart" },
-  { id: "add-order", label: "Add Order", icon: "mdi:cart-plus" },
-  { id: "profile", label: "Profile", icon: "lucide:user" },
+  // { id: "add-order", label: "Add Order", icon: "mdi:cart-plus" },
+  // { id: "profile", label: "Profile", icon: "lucide:user" },
+  { id: "dashboard", label: "Dashboard", icon: "lucide:bar-chart-3" },
 ];
 
 export default function Sidebar({
@@ -50,17 +50,10 @@ export default function Sidebar({
         <div className="px-4 h-[65px] py-3 border-b border-gray-200 dark:border-gray-700 bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-gray-800 dark:to-gray-700 flex-shrink-0">
           <div className="flex items-center">
             <img
-              src="/logo-temp.png"
+              src="/logo3.png"
               alt="Logo"
-              width="60%"
-              className="flex dark:hidden"
-              style={{ margin: "0px auto" }}
-            />
-            <img
-              src="/logo-dark.png"
-              alt="Logo"
-              width="60%"
-              className="hidden dark:flex"
+              width="84%"
+              className="flex h-full"
               style={{ margin: "0px auto" }}
             />
           </div>

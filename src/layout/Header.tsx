@@ -1,10 +1,11 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 // import ChangePasswordModal from "../common/ChangePasswordModal";
 import { useTheme } from "../contexts/ThemeContext";
 import ConfirmationModal from "../components/ConfirmationModal";
 import { enqueueSnackbar } from "notistack";
 import { Icon } from "@iconify/react";
+import { useTailorContext } from "../contexts/TailorContext";
 
 interface HeaderProps {
   onToggleSidebar: () => void;
@@ -22,6 +23,8 @@ const sectionTitles: Record<string, string> = {
   "customer-detail": "Customer Detail",
   orders: "Orders",
   "add-order": "Add Order",
+  "order-detail": "Order Detail",
+  "edit-order": "Edit Order",
   profile: "Profile",
 };
 
@@ -33,21 +36,21 @@ const breadcrumbPaths: Record<string, string[]> = {
   "customer-detail": ["Dashboard", "Customers", "Customer Detail"],
   orders: ["Dashboard", "Orders"],
   "add-order": ["Dashboard", "Orders", "Add Order"],
+  "edit-order": ["Dashboard", "Orders", "Edit Order"],
+  "order-detail": ["Dashboard", "Orders", "Order Detail"],
   profile: ["Dashboard", "Profile"],
 };
 
 export default function Header({
   onToggleSidebar,
   isSidebarOpen,
-  onLogout,
   currentSection,
   onSectionChange,
 }: HeaderProps) {
+  const {tailorDetail} = useTailorContext();
   const [showUserMenu, setShowUserMenu] = useState(false);
   const [showSignOutModal, setShowSignOutModal] = useState(false);
   const [isBtnLoading, setIsBtnLoading] = useState(false);
-
-  const [showChangePassModal, setShowChangePassModal] = useState(false);
   const { isDark, toggleTheme } = useTheme();
   const navigate = useNavigate();
   const userMenuRef = useRef<HTMLDivElement>(null);
@@ -63,12 +66,10 @@ export default function Header({
   const handleConfirmSignOut = async () => {
     setIsBtnLoading(true);
     if (true) {
+      localStorage.removeItem("token");
+      localStorage.removeItem("tailor");
       navigate("/login");
-      if (onLogout) {
-        onLogout();
-      }
       setShowSignOutModal(false);
-      localStorage.clear();
       setIsBtnLoading(false);
       enqueueSnackbar("Logout successfully", { variant: "success" });
     } else {
@@ -177,19 +178,19 @@ export default function Header({
               </div>
 
               <div className="hidden md:block text-left capitalize truncate max-w-[130px]">
-                Mujahid Anwaar
+                {tailorDetail?.username}
                 <p className="text-xs text-gray-500 dark:text-gray-400">
-                  {"Admin"}
+                  {"Tailor Master"}
                 </p>
               </div>
             </button>
             {showUserMenu && (
               <div className="absolute right-0 mt-2 w-60 bg-white dark:bg-gray-800 rounded-lg shadow-lg border border-gray-200 dark:border-gray-700 z-50">
                 <div className="px-2">
-                  <div className="sm:hidden border-b border-gray-200 dark:border-gray-700 pb-2 px-3 pt-2 truncate capitalize">
-                    Mujahid Anwaar
+                  <div className="border-b border-gray-200 dark:border-gray-700 pb-2 px-3 pt-2 truncate capitalize">
+                    {tailorDetail?.username}
                     <p className="text-xs text-gray-500 dark:text-gray-400">
-                      {"Admin"}
+                      {"Tailor Master"}
                     </p>
                   </div>
                 </div>

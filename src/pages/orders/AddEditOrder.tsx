@@ -246,9 +246,6 @@ export default function AddEditOrder() {
 
   useEffect(() => {
     const orderState = state?.order || state;
-    console.log(orderState, "ttttttt");
-    
-
     if (orderState?._id) {
       const customerId =  orderState.customerId?._id;
 

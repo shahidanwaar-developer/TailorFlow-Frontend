@@ -167,9 +167,11 @@ export default function CustomerDetail({
                 </div>
                 <button
                     type="button"
+                    onClick={() => navigate("/edit-customer/" + id, {
+                        state: customer
+                    })}
                     className="portal-btn portal-btn-primary w-full sm:w-auto"
                 >
-
                     <Icon icon="lucide:pencil" className="h-4 w-4" />
                     Edit Customer
 
@@ -328,7 +330,7 @@ export default function CustomerDetail({
                     </div>
 
                     <div className="mt-4 flex flex-col gap-3 border-t border-slate-100 pt-4 dark:border-slate-600 sm:flex-row sm:items-center">
-                        <div className="flex flex-wrap gap-2">
+                        <div className="flex flex-wrap gap-2 lg:gap-2.5">
                             {optionFields.map((field) => (
                                 <OptionBadge
                                     key={field.name}
@@ -456,7 +458,7 @@ interface OptionBadgeProps {
 
 function OptionBadge({ label, enabled }: OptionBadgeProps) {
     return (
-        <div className="flex min-w-[145px] flex-1 items-center justify-between gap-4 rounded-[10px] border border-slate-200 bg-white px-4 py-2.5 shadow-sm dark:border-slate-600 dark:bg-slate-900/80">
+        <div className="flex min-w-[135px] flex-1 items-center justify-between gap-4 rounded-[10px] border border-slate-200 bg-white px-4 py-2.5 shadow-sm dark:border-slate-600 dark:bg-slate-900/80">
             <span className="truncate text-[13px] font-bold text-slate-700 dark:text-slate-200">
                 {label}
             </span>

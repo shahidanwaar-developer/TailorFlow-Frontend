@@ -56,7 +56,7 @@ export async function invokeApi<T = any>({
 
       // Handle unauthorized
       if (response.status === 403 || response.status === 401) {
-        localStorage.clear();
+        localStorage.removeItem("token");
         window.location.href = "/login";
       }
 

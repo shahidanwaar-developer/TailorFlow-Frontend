@@ -34,10 +34,7 @@ export default function Signup() {
             shopName,
             phone,
         });
-        console.log(response, "tttttttt");
         if (response.status === 201) {
-            console.log(response, "uuuuuuuuuu");
-
             enqueueSnackbar(response?.message || "Signup successful. Please login now.", {
                 variant: "success",
             });
@@ -51,15 +48,6 @@ export default function Signup() {
             setIsLoading(false);
         }
     };
-
-    useEffect(() => {
-        const token = localStorage.getItem("token");
-        const adminEmail = localStorage.getItem("admin_email");
-
-        if (token || adminEmail) {
-            navigate("/customers");
-        }
-    }, [navigate]);
 
     return (
         <main className="portal-auth-shell">
