@@ -1,6 +1,5 @@
 import React, { useState, useRef } from "react";
 import { useNavigate } from "react-router-dom";
-// import ChangePasswordModal from "../common/ChangePasswordModal";
 import { useTheme } from "../contexts/ThemeContext";
 import ConfirmationModal from "../components/ConfirmationModal";
 import { enqueueSnackbar } from "notistack";
@@ -248,17 +247,6 @@ export default function Header({
           </div>
         </div>
       </div>
-      {/* <ChangePasswordModal
-        isOpen={showChangePassModal}
-        onClose={() => setShowChangePassModal(false)}
-        onConfirm={() => {
-          // Implement password change confirmation logic here
-          setShowChangePassModal(false);
-        }}
-        message="Please enter your new password below."
-        title="Change Password"
-      /> */}
-
       <ConfirmationModal
         isOpen={showSignOutModal}
         isLoading={isBtnLoading}
